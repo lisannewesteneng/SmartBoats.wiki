@@ -12,18 +12,53 @@ There are different types of crossover, for example One-point crossover and Unif
 
 One-point crossover means that the parent genes are split in half at a point. The parts after the crossover point are swapped, to create a new chromosome with genes of both parents.
 
-Uniform crossover means that for every gene individually is decided if the child chromosome will get it or not. It is like a coin toss (‘Crossover (Genetic Algorithm)’, 2022).
+Uniform crossover means that for every gene individually it is decided if the child chromosome will get it or not. It is like a coin toss (‘Crossover (Genetic Algorithm)’, 2022).
 
-<p float="left">
-  <img src="https://user-images.githubusercontent.com/74499375/177399004-da34f9ab-9b83-43c1-8ea6-6c91d5da1e8a.png" width="500" />
-  <img src="https://user-images.githubusercontent.com/74499375/177404021-102bff68-f7a8-4bd7-a482-f52f969362b6.png" width="500" /> 
-</p>
+
+_Image 1: One-point crossover and Uniform crossover (GeeksforGeeks, 2019)_
+
+[[https://user-images.githubusercontent.com/74499375/177746147-dbdf5702-fa04-46b3-9020-def6384281fa.png|width=600px]]
+
+I implemented both types of crossover in SmartBoats, they can be toggled using a boolean. The only difference with the images above is that one set of parents does not necessarily create two children. For each child, two parents get randomly picked from the parent list, and their genes get copied to the child using the specified type of crossover. There is a method that makes sure that parent 1 is not the same as parent 2. It is possible that a set of parents has only one child, or two or more children (with each a different crossover point/coin toss).
+
 
 ## Testing
-Test conditions
+Besided comparing the two algorithms, I was also curious what influence the lifetime of a generation would have on the points. I could imagine that a longer lifetime would give the boats and pirates more time to show how good their genes are.
+
+I conducted tests while varying the following variables:
+* Search algorithm: Stochastic Beam Search, Genetic Algorithm with One-point crossover or Genetic Algorithm with Uniform crossover
+* Simulation timer (lifetime of a generation): 5 second or 10 seconds
+
+These are the values of the variables I kept the same:
+* Amount of generations: 101 (0 to 100)
+* Mutation Factor: 3.5
+* Mutation Chance: 35
+* Boat Parent Size: 5
+* Pirate Parent Size: 2
 
 ## Results
-Graphs here
+### Stochastic Beam Search vs Genetic Algorithm
+Graph 1 and 2 are the results of three tests: Stochastic Beam Search, Genetic Algorithm with one-point crossover and Genetic Algorithm with uniform crossover. Graph 1 shows the results for the boats and graph 2 for the pirates. The tests have been conducted with a generation lifetime of 5 seconds.
+
+![Graph_1_2](https://user-images.githubusercontent.com/74499375/177753656-187749e6-70c1-487f-a2e0-c0554daed0be.png)
+
+In Graph 1, GA with one-point crossover clearly comes out on top. GA with uniform crossover performs slightly worse and the SBS has the lowest amount of points. In Graph 2 it is the other way around, the SBS has the most points, while both GA's perform worse but both types of crossover have similar results.
+
+### Generation Lifetime
+In graphs 3, 4, 5, and 6 the influence of the generation lifetime is measured for the Stochastic Beam Search and the Genetic Algorithm with one-point crossover, for both the boats and the pirates.
+
+#### Boats
+
+[[https://user-images.githubusercontent.com/74499375/177757853-7835e22b-7b93-4dba-af5e-a3f5cff48a6f.png|width=800px]]
+
+For the boats, the generation lifetime of 10 seconds clearly improves the performance of the Stochastic Beam Search, as the points are significantly higher. The performance of the Genetic Algorithm is improved as well, but not as much. The points are only slightly higher and start to decrease towards the 100th generation.
+
+#### Pirates
+
+[[https://user-images.githubusercontent.com/74499375/177757871-258e6106-3c03-485e-ae63-9ac8d27331f8.png|width=800px]]
+
+For the pirates, the generation lifetime of 10 seconds barely changes the performance of the Stochastic Beam Search. The amount of points is very similar to those of the 5 second lifetime. The Genetic Algorithm on the other hand performs much better with 10 seconds, as the points are much higher, especially towards the end.
+
 
 ## Conclusion
 Evaluation of the graphs
@@ -34,3 +69,5 @@ Hornby, G., Globus, A., Linden, D., & Lohn, J. (2006). Automated Antenna Design 
 Gerges, F., Zouein, G., & Azar, D. (2018). Genetic Algorithms with Local Optima Handling to Solve Sudoku Puzzles. Proceedings of the 2018 International Conference on Computing and Artificial Intelligence - ICCAI 2018. https://doi.org/10.1145/3194452.3194463
 
 Crossover (genetic algorithm). (2022, May 3). In Wikipedia. https://en.wikipedia.org/wiki/Crossover_(genetic_algorithm)#:%7E:text=In%20genetic%20algorithms%20and%20evolutionary,parents%20to%20generate%20new%20offspring.
+
+GeeksforGeeks. (2019, June 21). Crossover [Illustration]. Geeksforgeeks.Org. https://www.geeksforgeeks.org/crossover-in-genetic-algorithm/
