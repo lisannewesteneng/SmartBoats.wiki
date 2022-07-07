@@ -35,6 +35,7 @@ These are the values of the variables I kept the same:
 * Mutation Chance: 35
 * Boat Parent Size: 5
 * Pirate Parent Size: 2
+* Random seed: 6
 
 ## Results
 ### Stochastic Beam Search vs Genetic Algorithm
