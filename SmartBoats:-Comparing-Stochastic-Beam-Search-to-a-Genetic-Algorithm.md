@@ -1,5 +1,5 @@
 ## Introduction
-For this comparison, I have used the SmartBoats project by Yvens Reboucas Serpa. In SmartBoats, there are boats, pirates and boxes. The goal of the boats is to collect points by collecting boxes, and the goal of the pirates is to collect points by destroying boats and collecting boxes. Boats and pirates both have genes that will influence their ability to collect points. To find the best genes, only the boats and pirates that have the most points are cloned to the new generation, and they are mutated to create some randomness. This is a stochastic beam search: the reproduction is asexual (only one parent) and some randomness is involved.
+For this comparison, I have used the SmartBoats project by Yvens Rebouças Serpa. In SmartBoats, there are boats, pirates and boxes. The goal of the boats is to collect points by collecting boxes, and the goal of the pirates is to collect points by destroying boats and collecting boxes. Boats and pirates both have genes that will influence their ability to collect points. To find the best genes, only the boats and pirates that have the most points are cloned to the new generation, and they are mutated to create some randomness. This is a stochastic beam search: the reproduction is asexual (only one parent) and some randomness is involved.
 
 I want to compare this algorithm to a genetic algorithm. A genetic algorithm (GA) is a search algorithm inspired by evolution. Through selection, crossover (creating offspring by combining genes of two parents) and mutation the best solution to a problem is approached. Genetic algorithms are used in a wide range of fields. For example, NASA has used a genetic algorithm to find the best shape for a spacecraft antenna, which was the first evolved (created with a genetic algorithm) piece of hardware in space (Hornby et al., 2006). Another example of using a GA is finding the solution to sudoku puzzles (Gerges et al., 2018). By treating a filled-in sudoku grid as a chromosome, and letting the chromosomes undergo selection, crossover and mutation, the solution to the puzzle could be found.
 
@@ -61,7 +61,27 @@ For the pirates, the generation lifetime of 10 seconds barely changes the perfor
 
 
 ## Conclusion
-Evaluation of the graphs
+
+#### Boats
+For the boats, the Genetic Algorithm performs better than the Stochastic Beam Search. Within the Genetic Algorithm, the one-point crossover performs better than the uniform crossover.
+
+The generation lifetime of 10 seconds improves the performance of both the Stochastic Beam Search and the Genetic Algorithm with one-point crossover, compared to the lifetime of 5 seconds. However, the 10-second GA graph is very similar to the 10-second SBS graph, which would imply that the GA is not performing better than the SBS when the generation lifetime is 10 seconds.
+
+Conclusion: To get the best results for the boats, the Genetic Algorithm with one-point crossover should be used. More testing is needed to determine the best generation lifetime.
+
+#### Pirates
+For the pirates, the Genetic Algorithm performs worse than the Stochastic Beam Search. Within the Genetic Algorithm, the one-point crossover and uniform crossover have very similar results.
+
+The generation lifetime of 10 seconds does not improve the performance of the Stochastic Beam Search, but it significantly improves the Genetic Algorithm with one-point crossover.
+
+Conclusion: To get the best results for the boats, the Genetic Algorithm with one-point crossover and a generation lifetime of 10 seconds should be used.
+
+#### Discussion
+
+It is interesting that the boats and pirates have such different reactions to the different algorithms and generation lifetimes. This might be because of their different goals (pirates want boxes and boats, boats only want boxes) or the different parent size. Further testing would be needed to confirm that, so for now it is not fair to compare boats and pirates.
+
+Other improvements for further testing are that the Genetic Algorithm with uniform crossover should also have been tested for a 10-second generation lifetime, and all tests should be conducted with more generations to get more reliable results.
+
 
 ## Resources
 Hornby, G., Globus, A., Linden, D., & Lohn, J. (2006). Automated Antenna Design with Evolutionary Algorithms. Space 2006. https://doi.org/10.2514/6.2006-7242
